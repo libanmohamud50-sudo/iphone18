@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: iphone18
+    runtime: static
+    buildCommand: echo "Static site - no build needed"
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /
+        destination: /website.html

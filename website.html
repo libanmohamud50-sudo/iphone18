@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>iPhone 18 — Taleefankaaga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: #eef1f6;
+    font-family: "Public Sans", system-ui, sans-serif;
+    background:
+      radial-gradient(900px 560px at 78% -8%, rgba(64,84,178,.34), transparent 62%),
+      radial-gradient(760px 520px at 8% 108%, rgba(14,124,134,.26), transparent 60%),
+      #07090f;
+    min-height: 100dvh;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button { font: inherit; cursor: pointer; }
+  h1, h2 { font-family: "Bricolage Grotesque", "Public Sans", sans-serif; margin: 0; line-height: 1.08; }
+  p { margin: 0; }
+
+  .layout {
+    max-width: 1160px; margin: 0 auto; padding: 40px 22px 56px;
+    display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 56px; align-items: start;
+  }
+
+  /* ---------- Panel-ka sharraxaadda ---------- */
+  .panel { padding-top: 26px; max-width: 560px; }
+  .panel .kicker {
+    display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .05em;
+    color: #9fd8de; border: 1px solid rgba(159,216,222,.35); border-radius: 999px; padding: 5px 13px;
+  }
+  .panel h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; margin: 18px 0 14px; }
+  .panel h1 .hl { color: #7dd3fc; }
+  .panel .lead { color: #aeb9cc; font-size: 1.06rem; line-height: 1.65; }
+  .panel h2 { font-size: 1.3rem; margin: 38px 0 14px; }
+  .how { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .how li {
+    display: flex; gap: 13px; align-items: flex-start; line-height: 1.55; color: #c9d3e4;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px; padding: 13px 16px; font-size: .97rem;
+  }
+  .how .n {
+    flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+    background: #0e7c86; color: #fff; font-weight: 800; font-size: .85rem; margin-top: 1px;
+  }
+  .how b { color: #fff; }
+  .connect { display: grid; gap: 10px; }
+  .connect .row {
+    display: flex; gap: 14px; align-items: center;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .connect .badge {
+    flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.05rem; color: #fff;
+  }
+  .connect b { display: block; font-size: 1rem; }
+  .connect span { color: #9fb0c7; font-size: .9rem; line-height: 1.5; display: block; }
+  .copy-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
+  .copy-btn {
+    background: #0e7c86; color: #fff; border: 0; font-weight: 700;
+    padding: 13px 22px; border-radius: 12px; min-height: 48px;
+  }
+  .copy-btn:hover { background: #11929e; }
+  .copy-note { color: #93a5bf; font-size: .9rem; }
+
+  /* ---------- Taleefanka ---------- */
+  .stage { position: sticky; top: 22px; display: grid; justify-items: center; gap: 14px; }
+  .phone {
+    position: relative;
+    width: min(392px, calc(100vw - 48px));
+    aspect-ratio: 393 / 852;
+    border-radius: 64px;
+    padding: 11px;
+    background: linear-gradient(145deg, #d7d9de, #8e929c 18%, #c9ccd2 38%, #7c8089 62%, #cfd2d8 84%, #9aa0a9);
+    box-shadow:
+      0 50px 100px rgba(0,0,0,.65), 0 18px 36px rgba(0,0,0,.5),
+      inset 0 0 0 2px rgba(255,255,255,.35), inset 0 0 0 4px rgba(0,0,0,.28);
+    transition: box-shadow .4s ease;
+  }
+  .phone.torch-on {
+    box-shadow:
+      0 0 90px 26px rgba(255,246,200,.55), 0 50px 100px rgba(0,0,0,.65),
+      inset 0 0 0 2px rgba(255,255,255,.35), inset 0 0 0 4px rgba(0,0,0,.28);
+  }
+  .side-btn {
+    position: absolute; width: 5px; border: 0; padding: 0; border-radius: 3px;
+    background: linear-gradient(90deg, #6d7178, #b9bdc5, #7c8089); z-index: 3;
+  }
+  .side-btn:active { filter: brightness(1.25); }
+  .btn-action { left: -3px; top: 17%; height: 34px; }
+  .btn-vol-up { left: -3px; top: 23.5%; height: 62px; }
+  .btn-vol-dn { left: -3px; top: 31.5%; height: 62px; }
+  .btn-power  { right: -3px; top: 25%; height: 96px; }
+
+  .screen {
+    position: relative; height: 100%; border-radius: 54px; overflow: hidden;
+    background: #000; color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    box-shadow: inset 0 0 0 3px #000;
+    user-select: none;
+  }
+  .wallpaper { position: absolute; inset: 0; transition: opacity .4s ease; }
+  .screen[data-wp="1"] .wallpaper { background:
+    radial-gradient(120% 70% at 85% 0%, #f59e0b 0%, transparent 52%),
+    radial-gradient(110% 80% at 0% 30%, #db2777 0%, transparent 55%),
+    radial-gradient(130% 90% at 60% 105%, #2563eb 0%, transparent 58%),
+    linear-gradient(170deg, #312e81, #0f172a 75%); }
+  .screen[data-wp="2"] .wallpaper { background:
+    radial-gradient(120% 75% at 15% 0%, #34d399 0%, transparent 52%),
+    radial-gradient(110% 80% at 95% 45%, #0ea5e9 0%, transparent 55%),
+    radial-gradient(130% 90% at 40% 108%, #065f46 0%, transparent 58%),
+    linear-gradient(170deg, #022c22, #04121f 78%); }
+  .screen[data-wp="3"] .wallpaper { background:
+    radial-gradient(120% 75% at 80% 5%, #e879f9 0%, transparent 50%),
+    radial-gradient(110% 80% at 5% 55%, #7c3aed 0%, transparent 56%),
+    radial-gradient(130% 90% at 70% 108%, #1d4ed8 0%, transparent 58%),
+    linear-gradient(170deg, #2e1065, #0b0620 78%); }
+  .screen[data-wp="4"] .wallpaper { background:
+    radial-gradient(120% 75% at 50% -5%, #fde68a 0%, transparent 52%),
+    radial-gradient(110% 80% at 100% 60%, #f97316 0%, transparent 55%),
+    radial-gradient(130% 90% at 0% 105%, #b91c1c 0%, transparent 58%),
+    linear-gradient(170deg, #451a03, #170a02 78%); }
+  .dimmer { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 40; }
+
+  /* Status bar + Dynamic Island */
+  .statusbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 30px 0; font-weight: 600; font-size: 15px; pointer-events: none;
+    transition: color .3s ease;
+  }
+  .statusbar .icons { display: flex; align-items: center; gap: 7px; }
+  .screen.dark-text .statusbar { color: #111; }
+  .island {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 31;
+    width: 112px; height: 32px; border-radius: 20px; background: #000;
+    display: flex; align-items: center; justify-content: flex-end; padding-right: 11px;
+    transition: width .45s cubic-bezier(.3,1.4,.4,1), height .45s cubic-bezier(.3,1.4,.4,1);
+    pointer-events: none;
+  }
+  .island .cam { width: 11px; height: 11px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #3b4a6b, #0a0f1e 70%); flex: none; }
+  .island .eq { display: none; align-items: flex-end; gap: 2.5px; height: 15px; margin-right: auto; margin-left: 13px; }
+  .island .eq i { width: 3px; border-radius: 2px; background: #30d158; animation: eq 0.9s ease-in-out infinite alternate; }
+  .island .eq i:nth-child(2) { animation-delay: .25s; } .island .eq i:nth-child(3) { animation-delay: .5s; }
+  .island .eq i:nth-child(4) { animation-delay: .15s; }
+  @keyframes eq { from { height: 4px; } to { height: 15px; } }
+  .island.playing { width: 176px; }
+  .island.playing .eq { display: flex; }
+  .island.faceid { width: 176px; height: 44px; justify-content: center; padding-right: 0; }
+  .island.faceid .cam { display: none; }
+  .island .face { display: none; color: #30d158; }
+  .island.faceid .face { display: block; }
+
+  /* Lock screen */
+  .lock {
+    position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column;
+    align-items: center; padding: 86px 26px 30px; text-align: center;
+    transition: transform .55s cubic-bezier(.32,.72,.24,1), opacity .45s ease;
+    touch-action: none; cursor: grab;
+  }
+  .lock.unlocked { transform: translateY(-104%); opacity: .4; pointer-events: none; }
+  .lock .date { font-size: 19px; font-weight: 600; text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+  .lock .time { font-size: 86px; font-weight: 700; letter-spacing: -2px; line-height: 1.05;
+    text-shadow: 0 2px 22px rgba(0,0,0,.35); font-variant-numeric: tabular-nums; }
+  .lock .notif {
+    margin-top: 26px; width: 100%; text-align: left;
+    background: rgba(30,32,40,.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-radius: 24px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;
+  }
+  .lock .notif .nic { width: 40px; height: 40px; border-radius: 10px; flex: none; display: grid; place-items: center;
+    background: linear-gradient(160deg,#5eead4,#0e7c86); color: #fff; }
+  .lock .notif b { font-size: 15px; display: block; }
+  .lock .notif span { font-size: 14px; opacity: .85; line-height: 1.4; display: block; }
+  .lock .spacer { flex: 1; }
+  .lock .shortcuts { width: 100%; display: flex; justify-content: space-between; padding: 0 22px; }
+  .lock .shortcut {
+    width: 52px; height: 52px; border-radius: 50%; border: 0; color: #fff;
+    background: rgba(20,22,30,.5); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    display: grid; place-items: center;
+  }
+  .lock .hint { margin-top: 16px; font-size: 14px; font-weight: 600; opacity: .92;
+    text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+
+  /* Home screen */
+  .home { position: absolute; inset: 0; z-index: 10; padding: 66px 22px 0;
+    transition: transform .5s cubic-bezier(.32,.72,.24,1), opacity .4s ease; }
+  .home.behind { transform: scale(.92); opacity: 0; pointer-events: none; }
+  .widget {
+    border-radius: 26px; padding: 17px 19px; margin-bottom: 20px;
+    background: rgba(24,26,36,.46); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    display: flex; align-items: center; gap: 15px;
+  }
+  .widget .w-date { font-size: 13px; font-weight: 700; color: #fda4af; text-transform: uppercase; letter-spacing: .04em; }
+  .widget .w-hello { font-size: 21px; font-weight: 700; line-height: 1.2; margin-top: 2px; }
+  .widget .w-sub { font-size: 13px; opacity: .82; margin-top: 2px; }
+  .widget .ring { margin-left: auto; flex: none; text-align: center; }
+  .widget .ring b { display: block; font-size: 14px; margin-top: 3px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 19px 8px; }
+  .app-btn { background: none; border: 0; padding: 0; display: grid; justify-items: center; gap: 5px; color: #fff; }
+  .app-btn .ic {
+    width: 60px; height: 60px; border-radius: 15px; display: grid; place-items: center; color: #fff;
+    box-shadow: 0 6px 16px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.35);
+    transition: transform .15s ease; overflow: hidden; position: relative;
+  }
+  .app-btn:active .ic { transform: scale(.88); filter: brightness(.8); }
+  .app-btn .lbl { font-size: 11.5px; font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,.55); line-height: 1.1; }
+  .app-btn.new .ic { animation: pop .55s cubic-bezier(.3,1.6,.4,1); }
+  @keyframes pop { 0% { transform: scale(.3); } 100% { transform: scale(1); } }
+  .dots { display: flex; gap: 7px; justify-content: center; margin-top: 18px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.45); }
+  .dots i.on { background: #fff; }
+  .dock {
+    position: absolute; left: 14px; right: 14px; bottom: 16px;
+    border-radius: 30px; padding: 13px 16px;
+    background: rgba(255,255,255,.24); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    display: flex; justify-content: space-between;
+  }
+  .dock .app-btn .lbl { display: none; }
+
+  /* App window */
+  .appwin {
+    position: absolute; inset: 0; z-index: 15; background: #f2f2f7; color: #111;
+    transform: scale(.9); opacity: 0; pointer-events: none; border-radius: 54px; overflow: hidden;
+    transition: transform .42s cubic-bezier(.32,.72,.24,1), opacity .3s ease;
+  }
+  .appwin.open { transform: scale(1); opacity: 1; pointer-events: auto; }
+  .app-body { height: 100%; overflow-y: auto; padding: 62px 20px 42px; scrollbar-width: none; }
+  .app-body::-webkit-scrollbar { display: none; }
+  .app-title { font-size: 33px; font-weight: 800; letter-spacing: -.5px; margin: 4px 0 16px; }
+  .app-sub { color: #6b7280; font-size: 14px; margin: -10px 0 16px; line-height: 1.5; }
+  .card-ios { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+  .row-ios { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px solid #e7e7ec; font-size: 16px; }
+  .row-ios:last-child { border-bottom: 0; }
+  .row-ios .grow { flex: 1; min-width: 0; }
+  .row-ios small { display: block; color: #6b7280; font-size: 13px; margin-top: 1px; line-height: 1.4; }
+  .btn-ios {
+    background: #0a84ff; color: #fff; border: 0; border-radius: 12px;
+    font-weight: 700; font-size: 15px; padding: 10px 18px; min-height: 42px;
+  }
+  .btn-ios.gray { background: #e9e9ee; color: #0a84ff; }
+  .btn-ios:disabled { opacity: .55; }
+  .switch { position: relative; width: 52px; height: 32px; flex: none; border: 0; border-radius: 999px;
+    background: #d8d8de; transition: background .25s ease; padding: 0; }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 28px; height: 28px;
+    border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: left .25s ease; }
+  .switch[aria-checked="true"] { background: #30d158; }
+  .switch[aria-checked="true"]::after { left: 22px; }
+  input[type="range"] { width: 100%; accent-color: #0a84ff; height: 34px; }
+  .field {
+    width: 100%; border: 0; border-radius: 12px; background: #fff; color: #111;
+    font: inherit; font-size: 16px; padding: 13px 15px; outline: none;
+  }
+  .field:focus { box-shadow: 0 0 0 2px #0a84ff; }
+
+  /* Home indicator + overlays */
+  .homebar {
+    position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); z-index: 35;
+    width: 170px; height: 30px; background: none; border: 0; padding: 0;
+    display: grid; place-items: end center;
+  }
+  .homebar i { display: block; width: 140px; height: 5px; border-radius: 3px; background: #fff;
+    box-shadow: 0 1px 5px rgba(0,0,0,.35); margin-bottom: 7px; transition: background .3s ease; }
+  .screen.dark-text .homebar i { background: #111; box-shadow: none; }
+  .poweroff { position: absolute; inset: 0; background: #000; z-index: 50; opacity: 0;
+    pointer-events: none; transition: opacity .35s ease; }
+  .poweroff.on { opacity: 1; pointer-events: auto; }
+  .torchlight { position: absolute; inset: 0; background: #fffdf2; z-index: 45; opacity: 0;
+    pointer-events: none; transition: opacity .3s ease; }
+  .torchlight.on { opacity: .16; }
+  .volhud {
+    position: absolute; top: 76px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 36;
+    background: rgba(28,30,38,.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-radius: 999px; padding: 10px 16px; display: flex; align-items: center; gap: 10px;
+    opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s ease; color: #fff;
+  }
+  .volhud.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .volhud .track { width: 120px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.3); overflow: hidden; }
+  .volhud .fill { height: 100%; background: #fff; border-radius: 3px; transition: width .2s ease; }
+  .stage .caption { color: #8fa1ba; font-size: .9rem; text-align: center; line-height: 1.5;
+    max-width: min(392px, calc(100vw - 48px)); }
+
+  @media (min-width: 961px) {
+    .phone { width: min(392px, calc((100dvh - 110px) * 0.461)); }
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; gap: 34px; padding-top: 26px; }
+    .stage { position: static; order: -1; }
+    .panel { padding-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lock, .home, .appwin, .island, .phone { transition: none; }
+    .island .eq i, .app-btn.new .ic { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="layout">
+
+  <!-- Sharraxaad -->
+  <section class="panel">
+    <span class="kicker">Taleefankaaga cusub</span>
+    <h1>Ka dhig website-ka <span class="hl">iPhone 18</span> dhab ah</h1>
+    <p class="lead">Tani waa taleefan buuxa oo shaqaynaya: fur qufulka, app-yada taabo oo shaqo ka qabo, App Store-kana app-yo cusub ku dar. Marka aad diyaar tahay, waxaan ku xidhi doonaa Workers, Render, Supabase ama domain bilaash ah — si uu u noqdo mid dhab ah oo internet-ka ku jira.</p>
+
+    <h2>Sida loo isticmaalo</h2>
+    <ol class="how">
+      <li><span class="n">1</span><span><b>Fur taleefanka</b> — shaashadda qufulan kor u jiid ama taabo. Badhanka dhinaca midig (power) wuu daminayaa / shidayaa, kuwa bidixna codka ayay beddelaan.</span></li>
+      <li><span class="n">2</span><span><b>App-yada fur</b> — Telefoon, Fariimaha, Kaamirada, Xisaabiyaha, Qoraallada, Muusigga iyo kuwo kale dhammaantood way shaqaynayaan. Xariiqda hoose taabo si aad guriga ugu noqoto.</span></li>
+      <li><span class="n">3</span><span><b>App-yo ku dar</b> — App Store-ka fur oo “Ku dar” taabo: Ciyaar, Suuq, Turjumaan, Toosh iyo Cimilada ayaa shaashadda guriga ku soo biiri doona.</span></li>
+      <li><span class="n">4</span><span><b>Dejinta beddel</b> — Dejinta (Settings) ka beddel sawirka dambe (wallpaper) iyo iftiinka shaashadda.</span></li>
+    </ol>
+
+    <h2>Tallaabada xigta: ku xidh internet-ka</h2>
+    <div class="connect">
+      <div class="row"><span class="badge" style="background:linear-gradient(150deg,#f6821f,#e85d04)">W</span>
+        <span><b>Cloudflare Workers</b><span>Taleefankaaga oo website ahaan u shaqeeya — degdeg iyo bilaash, domain qurux badanna waa lagu dari karaa.</span></span></div>
+      <div class="row"><span class="badge" style="background:linear-gradient(150deg,#46e3b7,#0c8a6d)">R</span>
+        <span><b>Render</b><span>Haddii app-yadu u baahdaan server dhab ah oo shaqeeya (backend).</span></span></div>
+      <div class="row"><span class="badge" style="background:linear-gradient(150deg,#3ecf8e,#1c7a4d)">S</span>
+        <span><b>Supabase</b><span>Xogta app-yada (qoraallo, fariimo, isticmaalayaal) oo meel ammaan ah ku kaydsan.</span></span></div>
+      <div class="row"><span class="badge" style="background:linear-gradient(150deg,#7dd3fc,#2563eb)">D</span>
+        <span><b>Domain bilaash ah</b><span>Magac qurux badan oo taleefankaaga lagu gaadho, sida magacaaga.pages.dev.</span></span></div>
+    </div>
+
+    <div class="copy-row">
+      <button class="copy-btn" id="copyBtn" type="button">Nuqul ka qaado doorashada</button>
+      <span class="copy-note" id="copyNote">Chat-ka ku dheji oo dooro midka aad rabto inaan ku xidho.</span>
+    </div>
+  </section>
+
+  <!-- Taleefanka -->
+  <section class="stage" aria-label="iPhone 18">
+    <div class="phone" id="phone">
+      <button class="side-btn btn-action" id="btnAction" type="button" aria-label="Badhanka ficilka (toosh)"></button>
+      <button class="side-btn btn-vol-up" id="btnVolUp" type="button" aria-label="Codka kor u qaad"></button>
+      <button class="side-btn btn-vol-dn" id="btnVolDn" type="button" aria-label="Codka hoos u dhig"></button>
+      <button class="side-btn btn-power" id="btnPower" type="button" aria-label="Dami ama shid taleefanka"></button>
+
+      <div class="screen" id="screen" data-wp="1">
+        <div class="wallpaper"></div>
+
+        <div class="home behind" id="home">
+          <div class="widget">
+            <div>
+              <div class="w-date" id="wDate">—</div>
+              <div class="w-hello">Salaam, Hamse</div>
+              <div class="w-sub">iPhone 18-kaagu waa diyaar</div>
+            </div>
+            <div class="ring">
+              <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+                <circle cx="26" cy="26" r="21" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="6"/>
+                <circle id="battRing" cx="26" cy="26" r="21" fill="none" stroke="#30d158" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="20" transform="rotate(-90 26 26)"/>
+              </svg>
+              <b id="battPct">86%</b>
+            </div>
+          </div>
+          <div class="grid" id="appGrid"></div>
+          <div class="dots"><i class="on"></i><i></i></div>
+          <div class="dock" id="dock"></div>
+        </div>
+
+        <div class="appwin" id="appWin"><div class="app-body" id="appBody"></div></div>
+
+        <div class="lock" id="lock">
+          <div class="date" id="lockDate">—</div>
+          <div class="time" id="lockTime">9:41</div>
+          <div class="notif">
+            <span class="nic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>
+            </span>
+            <span><b>iPhone 18</b><span>Salaam Hamse! Taleefankaagu waa diyaar — kor u jiid si aad u furto, app-yadana shaqo ka qabo.</span></span>
+          </div>
+          <div class="spacer"></div>
+          <div class="shortcuts">
+            <button class="shortcut" id="lockTorch" type="button" aria-label="Tooshka shid">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h6v3l1.5 2.5V11h-9V7.5L9 5V2Zm-1.5 11h9v8a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 7.5 21v-8Z"/></svg>
+            </button>
+            <button class="shortcut" id="lockCamera" type="button" aria-label="Kaamirada fur">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="14" r="3.6"/></svg>
+            </button>
+          </div>
+          <div class="hint">Kor u jiid si aad u furto</div>
+        </div>
+
+        <div class="statusbar">
+          <span id="statusTime">9:41</span>
+          <span class="icons">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1" opacity=".4"/></svg>
+            <svg width="17" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 6.5a14 14 0 0 1 19 0"/><path d="M6 10.5a9 9 0 0 1 12 0"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".7" y=".7" width="21" height="11.6" rx="3.4" fill="none" stroke="currentColor" opacity=".45" stroke-width="1.2"/><rect id="battBar" x="2.4" y="2.4" width="15" height="8.2" rx="1.8" fill="currentColor"/><path d="M24.6 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" fill="currentColor" opacity=".45"/></svg>
+          </span>
+        </div>
+        <div class="island" id="island">
+          <span class="eq"><i></i><i></i><i></i><i></i></span>
+          <svg class="face" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10h.01M15 10h.01M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg>
+          <span class="cam"></span>
+        </div>
+
+        <div class="volhud" id="volHud">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="track"><span class="fill" id="volFill" style="width:60%"></span></span>
+        </div>
+
+        <button class="homebar" id="homeBar" type="button" aria-label="Ku noqo shaashadda guriga"><i></i></button>
+        <div class="dimmer" id="dimmer"></div>
+        <div class="torchlight" id="torchLight"></div>
+        <div class="poweroff" id="powerOff"></div>
+      </div>
+    </div>
+    <p class="caption">iPhone 18 · taabo app kasta · badhamada dhinacyada sidoo kale way shaqaynayaan</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+var DAYS = ["Axad","Isniin","Talaado","Arbaco","Khamiis","Jimco","Sabti"];
+var MONTHS = ["Janaayo","Febraayo","Maarso","Abriil","Maajo","Juun","Luulyo","Agoosto","Sebtembar","Oktoobar","Noofembar","Diseembar"];
+function fmtTime(d) { var h = d.getHours() % 12; if (h === 0) h = 12; return h + ":" + String(d.getMinutes()).padStart(2, "0"); }
+function fmtDate(d) { return DAYS[d.getDay()] + ", " + d.getDate() + " " + MONTHS[d.getMonth()]; }
+
+var state = {
+  locked: true, power: true, openApp: null, volume: 60, brightness: 100,
+  installed: ["photos","camera","clock","calendar","notes","calc","settings","store"],
+  dock: ["phone","safari","messages","music"],
+  notes: [{ t: "Ku soo dhawoow iPhone 18-kaaga", b: "Halkan qoraalladaada ku kaydi. App-yo cusub App Store-ka ka soo dar, kadibna waxaan ku xidhi doonaa Workers ama Supabase." }],
+  photos: [], torch: false, newApp: null
+};
+var appTimers = [];
+function later(fn, ms) { var id = setTimeout(fn, ms); appTimers.push(id); return id; }
+function every(fn, ms) { var id = setInterval(fn, ms); appTimers.push(id); return id; }
+function clearAppTimers() { appTimers.forEach(function (id) { clearTimeout(id); clearInterval(id); }); appTimers = []; }
+
+/* ---------- Astaamaha app-yada (icons) ---------- */
+function svg(inner, fill) {
+  return '<svg width="31" height="31" viewBox="0 0 24 24" ' +
+    (fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"') +
+    ' aria-hidden="true">' + inner + "</svg>";
+}
+var ICONS = {
+  phone:    { bg: "linear-gradient(160deg,#65d96e,#1db954)", html: svg('<path d="M6.6 3h3l1.7 4.3-2.2 1.6a12.6 12.6 0 0 0 5.9 5.9l1.7-2.2L21 14.3v3.1a2.6 2.6 0 0 1-2.8 2.6C10.4 19.3 4.7 13.6 4 5.8A2.6 2.6 0 0 1 6.6 3Z"/>', true) },
+  messages: { bg: "linear-gradient(160deg,#65d96e,#12b76a)", html: svg('<path d="M12 3.5c5 0 8.5 3.3 8.5 7.6 0 4.3-3.5 7.6-8.5 7.6-1 0-2-.15-2.9-.45L4.5 20l1.2-3.3C4.2 15.2 3.5 13.3 3.5 11.1 3.5 6.8 7 3.5 12 3.5Z"/>', true) },
+  safari:   { bg: "linear-gradient(160deg,#ffffff,#e8edf5)", color: "#0a84ff", html: svg('<circle cx="12" cy="12" r="9.2"/><path d="m15.8 8.2-2 5.6-5.6 2 2-5.6Z" fill="#ff453a" stroke="none"/><path d="m8.2 15.8 2-5.6 5.6-2-2 5.6Z" fill="#d1d5db" stroke="none"/>') },
+  music:    { bg: "linear-gradient(160deg,#fc5c7d,#e8253c)", html: svg('<path d="M9.5 18.5V6l10-2v11.5"/><circle cx="6.8" cy="18.5" r="2.9"/><circle cx="16.8" cy="15.5" r="2.9"/>', true) },
+  camera:   { bg: "linear-gradient(160deg,#f4f4f6,#c9ccd4)", color: "#3a3a3c", html: svg('<path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="14" r="3.6"/>') },
+  notes:    { bg: "linear-gradient(180deg,#ffd60a 0 30%,#ffffff 30%)", color: "#8a8a8e", html: '<span style="margin-top:16px;display:block">' + svg('<path d="M6 10.5h12M6 14.5h12M6 18.5h7"/>') + "</span>" },
+  calc:     { bg: "linear-gradient(160deg,#3a3a3c,#1c1c1e)", html: '<span style="display:grid;grid-template-columns:repeat(3,9px);gap:5px">' +
+              '<i style="width:9px;height:9px;border-radius:50%;background:#a5a5a5"></i><i style="width:9px;height:9px;border-radius:50%;background:#a5a5a5"></i><i style="width:9px;height:9px;border-radius:50%;background:#ff9f0a"></i>' +
+              '<i style="width:9px;height:9px;border-radius:50%;background:#505050"></i><i style="width:9px;height:9px;border-radius:50%;background:#505050"></i><i style="width:9px;height:9px;border-radius:50%;background:#ff9f0a"></i>' +
+              '<i style="width:9px;height:9px;border-radius:50%;background:#505050"></i><i style="width:9px;height:9px;border-radius:50%;background:#505050"></i><i style="width:9px;height:9px;border-radius:50%;background:#ff9f0a"></i></span>' },
+  settings: { bg: "linear-gradient(160deg,#d9dbe0,#a7abb5)", color: "#3a3a3c", html: svg('<circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>') },
+  store:    { bg: "linear-gradient(160deg,#19c2fb,#0a5cff)", html: svg('<path d="M6.5 19 12 5.5 17.5 19M8.3 14.8h7.4" stroke-width="2.2"/>') },
+  torch:    { bg: "linear-gradient(160deg,#3a3a3c,#1c1c1e)", html: svg('<path d="M9 2h6v3l1.5 2.5V11h-9V7.5L9 5V2Zm-1.5 11h9v8a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 7.5 21v-8Z"/>', true) },
+  game:     { bg: "linear-gradient(160deg,#bf5af2,#6d28d9)", html: svg('<path d="M7 8h10a5 5 0 0 1 5 5c0 2.2-1.7 3.6-3.4 3.2L16 15H8l-2.6 1.2C3.7 16.6 2 15.2 2 13a5 5 0 0 1 5-5Z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="16" cy="11.4" r=".4" fill="currentColor"/><circle cx="18" cy="13.4" r=".4" fill="currentColor"/>') },
+  shop:     { bg: "linear-gradient(160deg,#ffb340,#f97316)", html: svg('<path d="M5.5 8h13l-1.1 11a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8L5.5 8Z"/><path d="M9 10.5V6.8a3 3 0 0 1 6 0v3.7"/>') },
+  translate:{ bg: "linear-gradient(160deg,#64d2ff,#0a84ff)", html: svg('<circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.7 3.9 9.2s-1.3 6.6-3.9 9.2c-2.6-2.6-3.9-5.7-3.9-9.2S9.4 5.4 12 2.8Z"/>') },
+  weather:  { bg: "linear-gradient(160deg,#4a90e2,#1c4ed8)", html: svg('<circle cx="9" cy="9" r="3.6" fill="#ffd60a" stroke="none"/><path d="M8 20h9.2a3.6 3.6 0 0 0 .6-7.1A5.2 5.2 0 0 0 7.6 15 3.4 3.4 0 0 0 8 20Z" fill="#fff" stroke="none"/>') }
+};
+function iconHTML(id) {
+  if (id === "photos") {
+    var cols = ["#f6c453","#f08a3c","#e84a6f","#c44bd8","#6d5bd0","#3f8fe0","#35b5a5","#7ac74f"], petals = "";
+    for (var i = 0; i < 8; i++) petals += '<ellipse cx="12" cy="6.4" rx="2.5" ry="4.4" fill="' + cols[i] + '" opacity=".82" transform="rotate(' + (i * 45) + ' 12 12)"/>';
+    return { bg: "#ffffff", html: '<svg width="38" height="38" viewBox="0 0 24 24" aria-hidden="true">' + petals + "</svg>" };
+  }
+  if (id === "clock") {
+    var d = new Date(), h = (d.getHours() % 12 + d.getMinutes() / 60) * 30, m = d.getMinutes() * 6;
+    return { bg: "#111113", html: '<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff"/>' +
+      '<line x1="24" y1="24" x2="24" y2="13" stroke="#111" stroke-width="3.4" stroke-linecap="round" transform="rotate(' + h + ' 24 24)"/>' +
+      '<line x1="24" y1="24" x2="24" y2="9" stroke="#111" stroke-width="2.4" stroke-linecap="round" transform="rotate(' + m + ' 24 24)"/>' +
+      '<circle cx="24" cy="24" r="2.2" fill="#ff9f0a"/></svg>' };
+  }
+  if (id === "calendar") {
+    var n = new Date();
+    return { bg: "#ffffff", html: '<span style="text-align:center;line-height:1"><span style="display:block;color:#ff3b30;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">' +
+      DAYS[n.getDay()].slice(0, 3) + '</span><span style="display:block;color:#111;font-size:29px;font-weight:400;margin-top:2px">' + n.getDate() + "</span></span>" };
+  }
+  return ICONS[id];
+}
+
+var APPS = {
+  phone:    { name: "Telefoon",   theme: "light" },
+  messages: { name: "Fariimaha",  theme: "light" },
+  safari:   { name: "Safari",     theme: "light" },
+  music:    { name: "Muusig",     theme: "dark" },
+  photos:   { name: "Sawirro",    theme: "light" },
+  camera:   { name: "Kaamirada",  theme: "dark" },
+  clock:    { name: "Saacadda",   theme: "dark" },
+  calendar: { name: "Kalandar",   theme: "light" },
+  notes:    { name: "Qoraallo",   theme: "light" },
+  calc:     { name: "Xisaabiye",  theme: "dark" },
+  settings: { name: "Dejinta",    theme: "light" },
+  store:    { name: "App Store",  theme: "light" },
+  torch:    { name: "Toosh",      theme: "dark", extra: true, desc: "Shaashadda iftiin xoog leh ka dhig." },
+  game:     { name: "Ciyaarta Mas", theme: "dark", extra: true, desc: "Ciyaar mas oo fudud — cun cuntada, ha isku dhicin!" },
+  shop:     { name: "Suuq",       theme: "light", extra: true, desc: "Dukaan tusaale ah oo gaadhi (cart) leh." },
+  translate:{ name: "Turjumaan",  theme: "light", extra: true, desc: "Erayada Soomaali ↔ Ingiriisi turjun." },
+  weather:  { name: "Cimilada",   theme: "dark", extra: true, desc: "Cimilada magaaladaada (tusaale)." }
+};
+
+/* ---------- Shaashadda guriga ---------- */
+function appButton(id) {
+  var ic = iconHTML(id);
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "app-btn" + (state.newApp === id ? " new" : "");
+  b.setAttribute("aria-label", APPS[id].name + " fur");
+  b.innerHTML = '<span class="ic" style="background:' + ic.bg + (ic.color ? ";color:" + ic.color : "") + '">' + ic.html +
+    '</span><span class="lbl">' + APPS[id].name + "</span>";
+  b.addEventListener("click", function () { openApp(id); });
+  return b;
+}
+function renderHome() {
+  var grid = $("#appGrid"); grid.innerHTML = "";
+  state.installed.forEach(function (id) { grid.appendChild(appButton(id)); });
+  var dock = $("#dock"); dock.innerHTML = "";
+  state.dock.forEach(function (id) { dock.appendChild(appButton(id)); });
+  state.newApp = null;
+}
+
+/* ---------- Fur / xidh app ---------- */
+var screenEl = $("#screen"), appWin = $("#appWin"), appBody = $("#appBody"), homeEl = $("#home");
+function openApp(id) {
+  if (state.locked || !state.power) return;
+  clearAppTimers();
+  state.openApp = id;
+  var app = APPS[id];
+  appWin.style.background = app.theme === "dark" ? "#000" : "#f2f2f7";
+  appWin.style.color = app.theme === "dark" ? "#fff" : "#111";
+  appBody.innerHTML = "";
+  appBody.style.padding = "";
+  appBody.scrollTop = 0;
+  RENDER[id](appBody);
+  appWin.classList.add("open");
+  homeEl.classList.add("behind");
+  screenEl.classList.toggle("dark-text", app.theme === "light");
+}
+function closeApp() {
+  if (!state.openApp) return;
+  clearAppTimers();
+  state.openApp = null;
+  appWin.classList.remove("open");
+  homeEl.classList.remove("behind");
+  screenEl.classList.remove("dark-text");
+  renderHome();
+}
+$("#homeBar").addEventListener("click", function () {
+  if (state.locked) unlock();
+  else closeApp();
+});
+
+/* ---------- Qufulka ---------- */
+var lockEl = $("#lock"), island = $("#island");
+function unlock() {
+  if (!state.locked || !state.power) return;
+  island.classList.add("faceid");
+  setTimeout(function () {
+    island.classList.remove("faceid");
+    state.locked = false;
+    lockEl.classList.add("unlocked");
+    homeEl.classList.remove("behind");
+    renderHome();
+  }, 620);
+}
+function lockPhone() {
+  closeApp();
+  $("#appGrid").innerHTML = "";
+  $("#dock").innerHTML = "";
+  state.locked = true;
+  lockEl.style.transform = "";
+  lockEl.classList.remove("unlocked");
+  homeEl.classList.add("behind");
+  screenEl.classList.remove("dark-text");
+}
+var dragY = null;
+lockEl.addEventListener("pointerdown", function (e) {
+  if (e.target.closest("button")) return;
+  dragY = e.clientY;
+  lockEl.style.transition = "none";
+});
+lockEl.addEventListener("pointermove", function (e) {
+  if (dragY === null) return;
+  var dy = Math.min(0, e.clientY - dragY);
+  lockEl.style.transform = "translateY(" + dy + "px)";
+});
+function endDrag(e) {
+  if (dragY === null) return;
+  var dy = e.clientY - dragY;
+  dragY = null;
+  lockEl.style.transition = "";
+  lockEl.style.transform = "";
+  if (dy < -70 || Math.abs(dy) < 8) unlock();
+}
+lockEl.addEventListener("pointerup", endDrag);
+lockEl.addEventListener("pointercancel", endDrag);
+
+/* ---------- Badhamada dhinacyada ---------- */
+var volHud = $("#volHud"), volTimer = null;
+function showVolume() {
+  $("#volFill").style.width = state.volume + "%";
+  volHud.classList.add("show");
+  clearTimeout(volTimer);
+  volTimer = setTimeout(function () { volHud.classList.remove("show"); }, 1300);
+}
+$("#btnVolUp").addEventListener("click", function () { state.volume = Math.min(100, state.volume + 10); showVolume(); });
+$("#btnVolDn").addEventListener("click", function () { state.volume = Math.max(0, state.volume - 10); showVolume(); });
+$("#btnPower").addEventListener("click", function () {
+  state.power = !state.power;
+  $("#powerOff").classList.toggle("on", !state.power);
+  if (!state.power) { setTorch(false); }
+  else lockPhone();
+});
+$("#powerOff").addEventListener("click", function () { $("#btnPower").click(); });
+function setTorch(on) {
+  state.torch = on;
+  $("#torchLight").classList.toggle("on", on);
+  $("#phone").classList.toggle("torch-on", on);
+}
+$("#btnAction").addEventListener("click", function () { setTorch(!state.torch); });
+$("#lockTorch").addEventListener("click", function (e) { e.stopPropagation(); setTorch(!state.torch); });
+$("#lockCamera").addEventListener("click", function (e) {
+  e.stopPropagation();
+  unlock();
+  setTimeout(function () { openApp("camera"); }, 700);
+});
+
+/* ---------- Saacadda & baytariga ---------- */
+function tickClock() {
+  var d = new Date();
+  $("#statusTime").textContent = fmtTime(d);
+  $("#lockTime").textContent = fmtTime(d);
+  $("#lockDate").textContent = fmtDate(d);
+  $("#wDate").textContent = DAYS[d.getDay()] + " · " + d.getDate() + " " + MONTHS[d.getMonth()];
+}
+tickClock(); setInterval(tickClock, 10000);
+function setBattery(pct) {
+  pct = Math.round(pct);
+  $("#battPct").textContent = pct + "%";
+  $("#battRing").style.strokeDashoffset = String(132 - 132 * pct / 100);
+  $("#battBar").setAttribute("width", String(17.6 * pct / 100));
+}
+setBattery(86);
+if (navigator.getBattery) navigator.getBattery().then(function (b) {
+  setBattery(b.level * 100);
+  b.addEventListener("levelchange", function () { setBattery(b.level * 100); });
+}).catch(function () {});
+
+/* ================================================================
+   APP-YADA
+================================================================ */
+var RENDER = {};
+
+/* ----- Telefoon ----- */
+RENDER.phone = function (el) {
+  var num = "";
+  el.innerHTML =
+    '<div style="text-align:center;padding-top:26px">' +
+    '<div id="dialNum" style="font-size:34px;font-weight:600;min-height:46px;letter-spacing:.5px"></div>' +
+    '<div id="dialSub" style="color:#8a8a8e;font-size:14px;min-height:20px">Lambar geli</div></div>' +
+    '<div id="pad" style="display:grid;grid-template-columns:repeat(3,74px);gap:16px;justify-content:center;margin-top:26px"></div>' +
+    '<div style="display:flex;justify-content:center;gap:34px;margin-top:26px;align-items:center">' +
+    '<span style="width:52px"></span>' +
+    '<button id="callBtn" type="button" aria-label="Wac" style="width:72px;height:72px;border-radius:50%;border:0;background:#30d158;color:#fff;display:grid;place-items:center">' +
+    svg('<path d="M6.6 3h3l1.7 4.3-2.2 1.6a12.6 12.6 0 0 0 5.9 5.9l1.7-2.2L21 14.3v3.1a2.6 2.6 0 0 1-2.8 2.6C10.4 19.3 4.7 13.6 4 5.8A2.6 2.6 0 0 1 6.6 3Z"/>', true) + "</button>" +
+    '<button id="delBtn" type="button" aria-label="Tirtir" style="width:52px;height:52px;border:0;background:none;color:#3a3a3c;font-size:24px">⌫</button></div>';
+  var pad = $("#pad", el), keys = ["1","2","3","4","5","6","7","8","9","*","0","#"];
+  var subs = { "2":"ABC","3":"DEF","4":"GHI","5":"JKL","6":"MNO","7":"PQRS","8":"TUV","9":"WXYZ","0":"+" };
+  keys.forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.style.cssText = "width:74px;height:74px;border-radius:50%;border:0;background:#e9e9ee;color:#111;font-size:29px;font-weight:500;line-height:1";
+    b.innerHTML = k + (subs[k] ? '<span style="display:block;font-size:9px;letter-spacing:2px;color:#8a8a8e;font-weight:700;margin-top:2px">' + subs[k] + "</span>" : "");
+    b.addEventListener("click", function () { if (num.length < 15) { num += k; draw(); } });
+    pad.appendChild(b);
+  });
+  function draw() {
+    $("#dialNum", el).textContent = num;
+    $("#dialSub", el).textContent = num ? "Ku dar lambar kale" : "Lambar geli";
+  }
+  $("#delBtn", el).addEventListener("click", function () { num = num.slice(0, -1); draw(); });
+  $("#callBtn", el).addEventListener("click", function () {
+    if (!num) { $("#dialSub", el).textContent = "Marka hore lambar geli"; return; }
+    var secs = 0;
+    el.innerHTML =
+      '<div style="text-align:center;padding-top:70px">' +
+      '<div style="width:104px;height:104px;border-radius:50%;margin:0 auto;background:linear-gradient(160deg,#64d2ff,#0a84ff);color:#fff;display:grid;place-items:center;font-size:42px;font-weight:700">' + num.slice(-2) + "</div>" +
+      '<div style="font-size:30px;font-weight:700;margin-top:20px">' + num + "</div>" +
+      '<div id="callState" style="color:#8a8a8e;margin-top:6px;font-size:16px">Waa la wacayaa…</div>' +
+      '<button id="endBtn" type="button" aria-label="Jooji wicitaanka" style="margin-top:90px;width:72px;height:72px;border-radius:50%;border:0;background:#ff3b30;color:#fff;display:inline-grid;place-items:center;transform:rotate(135deg)">' +
+      svg('<path d="M6.6 3h3l1.7 4.3-2.2 1.6a12.6 12.6 0 0 0 5.9 5.9l1.7-2.2L21 14.3v3.1a2.6 2.6 0 0 1-2.8 2.6C10.4 19.3 4.7 13.6 4 5.8A2.6 2.6 0 0 1 6.6 3Z"/>', true) +
+      "</button></div>";
+    later(function () {
+      every(function () {
+        secs++;
+        var s = $("#callState", el);
+        if (s) s.textContent = String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0");
+      }, 1000);
+    }, 1800);
+    $("#endBtn", el).addEventListener("click", function () { clearAppTimers(); RENDER.phone(el); });
+  });
+};
+
+/* ----- Fariimaha ----- */
+var chatLog = [
+  { me: false, t: "Salaam Hamse! iPhone 18-kaagu waa diyaar." },
+  { me: false, t: "App-yada oo dhan way shaqaynayaan — isku day!" }
+];
+var chatReplies = [
+  "Waayahay, waan fahmay!", "Haa, sax weeye.", "Mahadsanid! Wax kale ma rabtaa?",
+  "App Store-ka app cusub ku dar, waa xiiso badan yahay.", "Marka aad diyaar tahay, Workers ayaan ku xidhi doonaa."
+];
+var replyIdx = 0;
+RENDER.messages = function (el) {
+  el.style.padding = "0";
+  el.innerHTML =
+    '<div style="display:flex;flex-direction:column;height:100%">' +
+    '<div style="padding:58px 20px 12px;background:rgba(246,246,248,.92);border-bottom:1px solid #e2e2e8;text-align:center">' +
+    '<div style="width:52px;height:52px;border-radius:50%;margin:0 auto;background:linear-gradient(160deg,#a5a5ab,#6e6e73);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:700">H</div>' +
+    '<b style="font-size:16px">Hamse</b><div style="color:#8a8a8e;font-size:12.5px">iMessage · tusaale</div></div>' +
+    '<div id="chatBox" style="flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:8px"></div>' +
+    '<form id="chatForm" style="display:flex;gap:9px;padding:10px 14px 34px;background:#f6f6f8;border-top:1px solid #e2e2e8">' +
+    '<input class="field" id="chatInput" placeholder="Fariin qor…" autocomplete="off" style="border:1px solid #d8d8de;border-radius:999px;padding:11px 16px">' +
+    '<button class="btn-ios" type="submit" aria-label="Dir" style="border-radius:50%;width:44px;height:44px;padding:0;flex:none">↑</button></form></div>';
+  var box = $("#chatBox", el);
+  function bubble(m) {
+    var d = document.createElement("div");
+    d.textContent = m.t;
+    d.style.cssText = "max-width:76%;padding:10px 15px;border-radius:21px;font-size:16px;line-height:1.4;" +
+      (m.me ? "align-self:flex-end;background:#0a84ff;color:#fff;border-bottom-right-radius:6px"
+            : "align-self:flex-start;background:#e9e9ee;color:#111;border-bottom-left-radius:6px");
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+    return d;
+  }
+  chatLog.forEach(bubble);
+  $("#chatForm", el).addEventListener("submit", function (e) {
+    e.preventDefault();
+    var inp = $("#chatInput", el), v = inp.value.trim();
+    if (!v) return;
+    inp.value = "";
+    chatLog.push({ me: true, t: v }); bubble({ me: true, t: v });
+    var typing = bubble({ me: false, t: "•••" });
+    later(function () {
+      typing.remove();
+      var r = chatReplies[replyIdx++ % chatReplies.length];
+      chatLog.push({ me: false, t: r }); bubble({ me: false, t: r });
+    }, 1100);
+  });
+};
+
+/* ----- Safari ----- */
+RENDER.safari = function (el) {
+  var favs = [
+    { n: "Cloudflare Workers", c: "#f6821f", d: "Website-kaaga oo ku shaqeeya Cloudflare — degdeg iyo bilaash. Halkan ayaan taleefankaaga ku martigelin karnaa." },
+    { n: "Render", c: "#0c8a6d", d: "Server dhab ah (backend) oo app-yadaadu ku shaqeeyaan, haddii loo baahdo." },
+    { n: "Supabase", c: "#1c7a4d", d: "Kayd xog (database) oo qoraallada, fariimaha iyo isticmaalayaasha lagu kaydinayo." },
+    { n: "Domain Bilaash", c: "#2563eb", d: "Magac qurux badan sida magacaaga.pages.dev oo taleefankaaga lagu gaadho." }
+  ];
+  function start() {
+    el.innerHTML =
+      '<div class="app-title">Safari</div>' +
+      '<form id="urlForm"><input class="field" id="urlInput" placeholder="Raadi ama cinwaan geli" autocomplete="off" style="background:#e9e9ee;text-align:center;border-radius:12px"></form>' +
+      '<h3 style="font-size:19px;margin:26px 0 12px">Kuwa aad jeceshahay</h3>' +
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px">' +
+      favs.map(function (f, i) {
+        return '<button type="button" data-fav="' + i + '" style="background:none;border:0;display:grid;justify-items:center;gap:6px;color:#111;padding:0">' +
+          '<span style="width:58px;height:58px;border-radius:14px;background:' + f.c + ';color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800">' + f.n[0] + "</span>" +
+          '<span style="font-size:11.5px;line-height:1.25;text-align:center">' + f.n + "</span></button>";
+      }).join("") + "</div>" +
+      '<div class="card-ios" style="margin-top:28px"><b style="font-size:16px">Boggaaga weli lama xidhin</b>' +
+      '<p style="color:#6b7280;font-size:14px;line-height:1.55;margin-top:5px">Marka aan ku xidho Workers, Render ama Supabase, bogga taleefankaagu halkan ayuu ka furmi doonaa — domain-kaaga gaarka ahna waa lagu gaadhi doonaa.</p></div>';
+    $$("[data-fav]", el).forEach(function (b) {
+      b.addEventListener("click", function () { page(favs[+b.getAttribute("data-fav")]); });
+    });
+    $("#urlForm", el).addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = $("#urlInput", el).value.trim();
+      if (v) page({ n: v, c: "#0a84ff", d: "Boggan weli lama xidhin taleefankaaga. Ii sheeg chat-ka midka aad rabto: Workers, Render, Supabase, ama domain bilaash ah — markaas ayaan ku xidhayaa." });
+    });
+  }
+  function page(f) {
+    el.innerHTML =
+      '<button class="btn-ios gray" id="backBtn" type="button">‹ Dib u noqo</button>' +
+      '<div style="text-align:center;padding:44px 10px 10px">' +
+      '<div style="width:84px;height:84px;border-radius:22px;margin:0 auto;background:' + f.c + ';color:#fff;display:grid;place-items:center;font-size:38px;font-weight:800">' + f.n[0].toUpperCase() + "</div>" +
+      '<h3 style="font-size:25px;margin:20px 0 10px">' + f.n.replace(/</g, "&lt;") + "</h3>" +
+      '<p style="color:#55575e;line-height:1.65;font-size:16px">' + f.d + "</p></div>";
+    $("#backBtn", el).addEventListener("click", start);
+  }
+  start();
+};
+
+/* ----- Muusig ----- */
+var music = { ctx: null, playing: false, track: 0, step: 0, timer: null, startedAt: 0, elapsed: 0 };
+var TRACKS = [
+  { n: "Heesta Subaxda", a: "iPhone 18 Band", notes: [523,587,659,784,659,587,523,440], tempo: 340, c: "linear-gradient(150deg,#f59e0b,#db2777)" },
+  { n: "Socdaalka Badda", a: "iPhone 18 Band", notes: [440,523,659,523,587,440,392,440], tempo: 420, c: "linear-gradient(150deg,#0ea5e9,#2563eb)" },
+  { n: "Habeenka Magaalada", a: "iPhone 18 Band", notes: [392,494,587,740,587,494,440,392], tempo: 300, c: "linear-gradient(150deg,#7c3aed,#db2777)" }
+];
+function musicNote(freq) {
+  if (!music.ctx) music.ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (music.ctx.state === "suspended") music.ctx.resume();
+  var t = music.ctx.currentTime;
+  var osc = music.ctx.createOscillator(), g = music.ctx.createGain();
+  osc.type = "sine"; osc.frequency.value = freq;
+  var gain = 0.02 + (state.volume / 100) * 0.16;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(gain, t + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+  osc.connect(g); g.connect(music.ctx.destination);
+  osc.start(t); osc.stop(t + 0.6);
+}
+function musicPlay() {
+  musicStopTimer();
+  music.playing = true;
+  island.classList.add("playing");
+  var tr = TRACKS[music.track];
+  musicNote(tr.notes[music.step % tr.notes.length]); music.step++;
+  music.timer = setInterval(function () {
+    var t2 = TRACKS[music.track];
+    musicNote(t2.notes[music.step % t2.notes.length]); music.step++;
+  }, tr.tempo);
+}
+function musicStopTimer() { if (music.timer) { clearInterval(music.timer); music.timer = null; } }
+function musicPause() { music.playing = false; musicStopTimer(); island.classList.remove("playing"); }
+RENDER.music = function (el) {
+  function draw() {
+    var tr = TRACKS[music.track];
+    el.innerHTML =
+      '<div class="app-title">Muusig</div>' +
+      '<div style="border-radius:24px;height:270px;background:' + tr.c + ';display:grid;place-items:center;color:rgba(255,255,255,.92)">' +
+      '<svg width="92" height="92" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 18.5V6l10-2v11.5"/><circle cx="6.8" cy="18.5" r="2.9"/><circle cx="16.8" cy="15.5" r="2.9"/></svg></div>' +
+      '<div style="text-align:center;margin-top:24px"><b style="font-size:22px">' + tr.n + '</b>' +
+      '<div style="color:#9a9aa0;margin-top:3px">' + tr.a + "</div></div>" +
+      '<div style="display:flex;justify-content:center;align-items:center;gap:38px;margin-top:30px">' +
+      '<button id="prevBtn" type="button" aria-label="Heestii hore" style="background:none;border:0;color:#fff;font-size:30px">⏮</button>' +
+      '<button id="playBtn" type="button" aria-label="Ciyaar ama jooji" style="width:76px;height:76px;border-radius:50%;border:0;background:#fff;color:#111;font-size:30px">' + (music.playing ? "❚❚" : "▶") + "</button>" +
+      '<button id="nextBtn" type="button" aria-label="Heesta xigta" style="background:none;border:0;color:#fff;font-size:30px">⏭</button></div>' +
+      '<div style="margin-top:34px">' + TRACKS.map(function (t, i) {
+        return '<button type="button" data-tr="' + i + '" style="display:flex;gap:13px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #2c2c2e;color:#fff;padding:13px 2px;text-align:left">' +
+          '<span style="width:46px;height:46px;border-radius:10px;background:' + t.c + ';flex:none"></span>' +
+          '<span style="flex:1"><b style="display:block;font-size:16px">' + t.n + '</b><small style="color:#9a9aa0">' + t.a + "</small></span>" +
+          (i === music.track && music.playing ? '<span style="color:#30d158">♪</span>' : "") + "</button>";
+      }).join("") + "</div>";
+    $("#playBtn", el).addEventListener("click", function () {
+      if (music.playing) musicPause(); else musicPlay();
+      draw();
+    });
+    $("#nextBtn", el).addEventListener("click", function () { music.track = (music.track + 1) % TRACKS.length; music.step = 0; if (music.playing) musicPlay(); draw(); });
+    $("#prevBtn", el).addEventListener("click", function () { music.track = (music.track + TRACKS.length - 1) % TRACKS.length; music.step = 0; if (music.playing) musicPlay(); draw(); });
+    $$("[data-tr]", el).forEach(function (b) {
+      b.addEventListener("click", function () { music.track = +b.getAttribute("data-tr"); music.step = 0; musicPlay(); draw(); });
+    });
+  }
+  draw();
+};
+
+/* ----- Sawirro ----- */
+var ART = [
+  "linear-gradient(150deg,#f59e0b,#db2777 60%,#7c3aed)",
+  "linear-gradient(150deg,#34d399,#0ea5e9 60%,#1d4ed8)",
+  "linear-gradient(150deg,#fda4af,#f97316 60%,#b91c1c)",
+  "linear-gradient(150deg,#a78bfa,#6366f1 60%,#0f172a)",
+  "linear-gradient(150deg,#fde68a,#f59e0b 55%,#92400e)",
+  "linear-gradient(150deg,#6ee7b7,#059669 60%,#064e3b)",
+  "linear-gradient(150deg,#93c5fd,#3b82f6 55%,#172554)",
+  "linear-gradient(150deg,#f0abfc,#c026d3 60%,#581c87)",
+  "linear-gradient(150deg,#fca5a5,#ef4444 60%,#7f1d1d)"
+];
+RENDER.photos = function (el) {
+  function list() {
+    var tiles = state.photos.map(function (src, i) {
+      return '<button type="button" data-cap="' + i + '" style="border:0;padding:0;aspect-ratio:1;border-radius:6px;overflow:hidden"><img src="' + src + '" alt="Sawir aad qaaday" style="width:100%;height:100%;object-fit:cover;display:block"></button>';
+    }).join("") + ART.map(function (g, i) {
+      return '<button type="button" data-art="' + i + '" aria-label="Sawir ' + (i + 1) + '" style="border:0;padding:0;aspect-ratio:1;border-radius:6px;background:' + g + '"></button>';
+    }).join("");
+    el.innerHTML =
+      '<div class="app-title">Sawirro</div>' +
+      '<p class="app-sub">' + (state.photos.length ? state.photos.length + " sawir oo aad Kaamirada ka qaaday, iyo sawirro kale." : "Kaamirada sawir ka qaad, halkan ayuu ku soo biiri doonaa.") + "</p>" +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">' + tiles + "</div>";
+    $$("[data-art]", el).forEach(function (b) {
+      b.addEventListener("click", function () { view('<div style="height:430px;border-radius:18px;background:' + ART[+b.getAttribute("data-art")] + '"></div>'); });
+    });
+    $$("[data-cap]", el).forEach(function (b) {
+      b.addEventListener("click", function () { view('<img src="' + state.photos[+b.getAttribute("data-cap")] + '" alt="Sawir aad qaaday" style="width:100%;border-radius:18px;display:block">'); });
+    });
+  }
+  function view(html) {
+    el.innerHTML = '<button class="btn-ios gray" id="backBtn" type="button">‹ Sawirro</button><div style="margin-top:18px">' + html + "</div>";
+    $("#backBtn", el).addEventListener("click", list);
+  }
+  list();
+};
+
+/* ----- Kaamirada ----- */
+RENDER.camera = function (el) {
+  var hues = [[245,158,11],[219,39,119],[124,58,237]], flip = 0;
+  el.style.padding = "0";
+  el.innerHTML =
+    '<div style="display:flex;flex-direction:column;height:100%;background:#000">' +
+    '<div id="finder" style="flex:1;position:relative;margin-top:54px;overflow:hidden">' +
+    '<canvas id="camCanvas" width="360" height="480" style="width:100%;height:100%;display:block"></canvas>' +
+    '<div style="position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:33.4% 33.4%;pointer-events:none"></div>' +
+    '<div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s ease"></div></div>' +
+    '<div style="display:flex;gap:20px;justify-content:center;padding:14px 0 4px;font-size:13px;font-weight:700;letter-spacing:.05em">' +
+    '<span style="opacity:.55">FIIDIYOW</span><span style="color:#ffd60a">SAWIR</span><span style="opacity:.55">PORTRAIT</span></div>' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;padding:14px 34px 40px">' +
+    '<button id="thumbBtn" type="button" aria-label="Sawirrada fur" style="width:46px;height:46px;border-radius:9px;border:2px solid #fff;padding:0;overflow:hidden;background:' + ART[0] + '"></button>' +
+    '<button id="shutter" type="button" aria-label="Sawir qaad" style="width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 3px #000"></button>' +
+    '<button id="flipBtn" type="button" aria-label="Kaamirada rog" style="width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:21px">⟳</button>' +
+    "</div></div>";
+  var cv = $("#camCanvas", el), ctx = cv.getContext("2d"), t0 = Date.now();
+  function paint() {
+    var t = (Date.now() - t0) / 2600;
+    var g = ctx.createLinearGradient(0, 0, 360, 480);
+    var cols = hues.map(function (c, i) {
+      var s = Math.sin(t + i * 2.1 + flip * 2.4) * 40;
+      return "rgb(" + Math.max(0, Math.min(255, c[0] + s)) + "," + Math.max(0, Math.min(255, c[1] + s)) + "," + Math.max(0, Math.min(255, c[2] - s)) + ")";
+    });
+    g.addColorStop(0, cols[0]); g.addColorStop(.55, cols[1]); g.addColorStop(1, cols[2]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 360, 480);
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.beginPath(); ctx.arc(270 + Math.sin(t) * 18, 110, 34, 0, 7); ctx.fill();
+    ctx.fillStyle = "rgba(10,15,35,.55)";
+    ctx.beginPath(); ctx.moveTo(0, 480); ctx.lineTo(0, 350); ctx.lineTo(120, 270); ctx.lineTo(230, 360); ctx.lineTo(360, 300); ctx.lineTo(360, 480); ctx.closePath(); ctx.fill();
+  }
+  paint();
+  every(paint, 90);
+  function thumb() {
+    var b = $("#thumbBtn", el);
+    if (state.photos.length) b.innerHTML = '<img src="' + state.photos[state.photos.length - 1] + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">';
+  }
+  thumb();
+  $("#shutter", el).addEventListener("click", function () {
+    var f = $("#flash", el);
+    f.style.transition = "none"; f.style.opacity = "1";
+    requestAnimationFrame(function () { f.style.transition = "opacity .4s ease"; f.style.opacity = "0"; });
+    state.photos.push(cv.toDataURL("image/png"));
+    thumb();
+  });
+  $("#flipBtn", el).addEventListener("click", function () { flip++; paint(); });
+  $("#thumbBtn", el).addEventListener("click", function () { openApp("photos"); });
+};
+
+/* ----- Saacadda ----- */
+RENDER.clock = function (el) {
+  var sw = { run: false, base: 0, start: 0 }, timer = { left: 0, run: false };
+  el.innerHTML =
+    '<div class="app-title">Saacadda</div>' +
+    '<div style="text-align:center;padding:14px 0 6px"><div id="bigTime" style="font-size:64px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums"></div>' +
+    '<div id="bigDate" style="color:#9a9aa0"></div></div>' +
+    '<div style="background:#1c1c1e;border-radius:20px;padding:20px;margin-top:24px;text-align:center">' +
+    '<b style="font-size:16px">Stopwatch</b>' +
+    '<div id="swTime" style="font-size:46px;font-weight:300;font-variant-numeric:tabular-nums;margin:8px 0 16px">00:00.0</div>' +
+    '<div style="display:flex;gap:14px;justify-content:center">' +
+    '<button id="swReset" type="button" style="width:82px;height:82px;border-radius:50%;border:0;background:#3a3a3c;color:#fff;font-weight:600">Dib u bilow</button>' +
+    '<button id="swBtn" type="button" style="width:82px;height:82px;border-radius:50%;border:0;background:#123d22;color:#30d158;font-weight:700">Bilow</button></div></div>' +
+    '<div style="background:#1c1c1e;border-radius:20px;padding:20px;margin-top:16px;text-align:center">' +
+    '<b style="font-size:16px">Timer</b>' +
+    '<div id="tmTime" style="font-size:46px;font-weight:300;font-variant-numeric:tabular-nums;margin:8px 0 14px">00:00</div>' +
+    '<div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">' +
+    [10, 30, 60, 300].map(function (s) {
+      return '<button type="button" data-tm="' + s + '" style="border:0;border-radius:999px;background:#3a3a3c;color:#fff;font-weight:600;padding:10px 16px;min-height:42px">' + (s < 60 ? s + " ilbiriqsi" : (s / 60) + " daqiiqo") + "</button>";
+    }).join("") + "</div></div>";
+  function drawBig() {
+    var d = new Date();
+    $("#bigTime", el).textContent = fmtTime(d);
+    $("#bigDate", el).textContent = fmtDate(d) + " " + d.getFullYear();
+  }
+  drawBig(); every(drawBig, 5000);
+  function swDraw() {
+    var ms = sw.base + (sw.run ? Date.now() - sw.start : 0);
+    var s = Math.floor(ms / 1000);
+    $("#swTime", el).textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0") + "." + Math.floor(ms % 1000 / 100);
+  }
+  every(swDraw, 97);
+  $("#swBtn", el).addEventListener("click", function () {
+    if (sw.run) { sw.base += Date.now() - sw.start; sw.run = false; this.textContent = "Bilow"; this.style.background = "#123d22"; this.style.color = "#30d158"; }
+    else { sw.start = Date.now(); sw.run = true; this.textContent = "Jooji"; this.style.background = "#3d1414"; this.style.color = "#ff453a"; }
+    swDraw();
+  });
+  $("#swReset", el).addEventListener("click", function () { sw.base = 0; sw.start = Date.now(); swDraw(); });
+  function tmDraw() {
+    $("#tmTime", el).textContent = String(Math.floor(timer.left / 60)).padStart(2, "0") + ":" + String(timer.left % 60).padStart(2, "0");
+  }
+  $$("[data-tm]", el).forEach(function (b) {
+    b.addEventListener("click", function () {
+      timer.left = +b.getAttribute("data-tm"); timer.run = true; tmDraw();
+    });
+  });
+  every(function () {
+    if (!timer.run) return;
+    timer.left--;
+    if (timer.left <= 0) {
+      timer.left = 0; timer.run = false;
+      musicNote(880); setTimeout(function () { musicNote(880); }, 260); setTimeout(function () { musicNote(1174); }, 520);
+      $("#tmTime", el).style.color = "#ffd60a";
+      setTimeout(function () { var n = $("#tmTime", el); if (n) n.style.color = ""; }, 2200);
+    }
+    tmDraw();
+  }, 1000);
+};
+
+/* ----- Kalandar ----- */
+RENDER.calendar = function (el) {
+  var now = new Date(), view = new Date(now.getFullYear(), now.getMonth(), 1);
+  function draw() {
+    var y = view.getFullYear(), m = view.getMonth();
+    var first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    var cells = "";
+    for (var i = 0; i < first; i++) cells += "<span></span>";
+    for (var d = 1; d <= days; d++) {
+      var today = d === now.getDate() && m === now.getMonth() && y === now.getFullYear();
+      cells += '<span style="aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:16px;' +
+        (today ? "background:#ff3b30;color:#fff;font-weight:700" : "") + '">' + d + "</span>";
+    }
+    el.innerHTML =
+      '<div class="app-title">Kalandar</div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">' +
+      '<b style="font-size:21px"><span style="color:#ff3b30">' + MONTHS[m] + "</span> " + y + "</b>" +
+      '<span><button id="prevM" type="button" aria-label="Bishii hore" class="btn-ios gray" style="padding:7px 14px">‹</button> ' +
+      '<button id="nextM" type="button" aria-label="Bisha xigta" class="btn-ios gray" style="padding:7px 14px">›</button></span></div>' +
+      '<div class="card-ios"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center">' +
+      ["Ax","Is","Ta","Ar","Kh","Ji","Sa"].map(function (d) {
+        return '<span style="font-size:12px;font-weight:700;color:#8a8a8e;padding:5px 0">' + d + "</span>";
+      }).join("") + cells + "</div></div>" +
+      '<div class="card-ios"><b>Maanta</b><p style="color:#6b7280;margin-top:4px;line-height:1.55">' + fmtDate(now) + " " + now.getFullYear() + " — maalin wanaagsan, Hamse!</p></div>";
+    $("#prevM", el).addEventListener("click", function () { view = new Date(y, m - 1, 1); draw(); });
+    $("#nextM", el).addEventListener("click", function () { view = new Date(y, m + 1, 1); draw(); });
+  }
+  draw();
+};
+
+/* ----- Qoraallo ----- */
+RENDER.notes = function (el) {
+  function list() {
+    el.innerHTML =
+      '<div class="app-title">Qoraallo</div>' +
+      '<p class="app-sub">' + state.notes.length + " qoraal</p>" +
+      state.notes.map(function (n, i) {
+        return '<div class="card-ios" style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1;min-width:0">' +
+          '<b style="font-size:17px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + n.t.replace(/</g, "&lt;") + "</b>" +
+          '<p style="color:#6b7280;font-size:14.5px;line-height:1.5;margin-top:4px">' + n.b.replace(/</g, "&lt;") + "</p></div>" +
+          '<button type="button" data-del="' + i + '" aria-label="Qoraalka tirtir" style="border:0;background:#fdecec;color:#ff3b30;width:36px;height:36px;border-radius:50%;font-size:17px;flex:none">✕</button></div>';
+      }).join("") +
+      '<button class="btn-ios" id="newNote" type="button" style="width:100%;padding:15px;font-size:16px">+ Qoraal cusub</button>';
+    $$("[data-del]", el).forEach(function (b) {
+      b.addEventListener("click", function () { state.notes.splice(+b.getAttribute("data-del"), 1); list(); });
+    });
+    $("#newNote", el).addEventListener("click", edit);
+  }
+  function edit() {
+    el.innerHTML =
+      '<button class="btn-ios gray" id="backBtn" type="button">‹ Qoraallo</button>' +
+      '<div class="app-title" style="margin-top:18px">Qoraal cusub</div>' +
+      '<input class="field" id="nTitle" placeholder="Cinwaanka" style="margin-bottom:12px;font-weight:700">' +
+      '<textarea class="field" id="nBody" placeholder="Halkan qor…" rows="7" style="resize:none;line-height:1.55"></textarea>' +
+      '<button class="btn-ios" id="saveNote" type="button" style="width:100%;padding:15px;font-size:16px;margin-top:14px">Kaydi qoraalka</button>';
+    $("#backBtn", el).addEventListener("click", list);
+    $("#saveNote", el).addEventListener("click", function () {
+      var t = $("#nTitle", el).value.trim(), b = $("#nBody", el).value.trim();
+      if (!t && !b) { list(); return; }
+      state.notes.unshift({ t: t || "Qoraal aan cinwaan lahayn", b: b });
+      list();
+    });
+  }
+  list();
+};
+
+/* ----- Xisaabiye ----- */
+RENDER.calc = function (el) {
+  var cur = "0", prev = null, op = null, fresh = true;
+  el.innerHTML =
+    '<div style="display:flex;flex-direction:column;height:100%;justify-content:flex-end">' +
+    '<div id="calcDisp" style="font-size:72px;font-weight:300;text-align:right;padding:0 8px 18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums">0</div>' +
+    '<div id="calcPad" style="display:grid;grid-template-columns:repeat(4,1fr);gap:13px"></div></div>';
+  var pad = $("#calcPad", el);
+  var keys = ["AC","+/-","%","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","="];
+  function draw() {
+    var v = cur.length > 11 ? String(parseFloat(cur).toPrecision(9)) : cur;
+    $("#calcDisp", el).textContent = v;
+  }
+  function compute() {
+    var a = parseFloat(prev), b = parseFloat(cur), r = b;
+    if (op === "+") r = a + b; else if (op === "−") r = a - b;
+    else if (op === "×") r = a * b; else if (op === "÷") r = b === 0 ? NaN : a / b;
+    cur = isNaN(r) ? "Khalad" : String(Math.round(r * 1e10) / 1e10);
+    prev = null; op = null; fresh = true;
+  }
+  keys.forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = k;
+    var isOp = "÷×−+=".indexOf(k) >= 0, isFn = ["AC","+/-","%"].indexOf(k) >= 0;
+    b.style.cssText = "height:72px;border:0;border-radius:999px;font-size:29px;font-weight:500;" +
+      (k === "0" ? "grid-column:span 2;text-align:left;padding-left:29px;" : "") +
+      (isOp ? "background:#ff9f0a;color:#fff" : isFn ? "background:#a5a5a5;color:#111" : "background:#333;color:#fff");
+    b.addEventListener("click", function () {
+      if (/[0-9]/.test(k)) {
+        if (fresh || cur === "0" || cur === "Khalad") cur = k; else if (cur.replace("-", "").length < 12) cur += k;
+        fresh = false;
+      } else if (k === ".") {
+        if (fresh) { cur = "0."; fresh = false; } else if (cur.indexOf(".") < 0) cur += ".";
+      } else if (k === "AC") { cur = "0"; prev = null; op = null; fresh = true; }
+      else if (k === "+/-") { if (cur !== "0") cur = cur[0] === "-" ? cur.slice(1) : "-" + cur; }
+      else if (k === "%") { cur = String(parseFloat(cur) / 100); fresh = true; }
+      else if (k === "=") { if (op !== null && prev !== null) compute(); }
+      else { if (op !== null && prev !== null && !fresh) compute(); prev = cur; op = k; fresh = true; }
+      draw();
+    });
+    pad.appendChild(b);
+  });
+  draw();
+};
+
+/* ----- Dejinta ----- */
+RENDER.settings = function (el) {
+  var wpNames = ["Midabbo", "Cagaar", "Bulug", "Qorrax"];
+  el.innerHTML =
+    '<div class="app-title">Dejinta</div>' +
+    '<div class="card-ios" style="display:flex;gap:14px;align-items:center">' +
+    '<span style="width:60px;height:60px;border-radius:50%;background:linear-gradient(160deg,#64d2ff,#0a84ff);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700;flex:none">H</span>' +
+    '<span><b style="font-size:20px;display:block">Hamse</b><small style="color:#6b7280">iPhone 18 · Apple ID-gaaga</small></span></div>' +
+    '<div class="card-ios">' +
+    '<div class="row-ios"><span class="grow">Wi-Fi<small>Shabakadda guriga</small></span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Wi-Fi"></button></div>' +
+    '<div class="row-ios"><span class="grow">Bluetooth<small>Shidan</small></span><button class="switch" type="button" role="switch" aria-checked="true" aria-label="Bluetooth"></button></div>' +
+    '<div class="row-ios"><span class="grow">Qaabka Diyaaradda<small>Dami</small></span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Qaabka diyaaradda"></button></div></div>' +
+    '<div class="card-ios"><b style="font-size:16px">Sawirka dambe (Wallpaper)</b>' +
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:13px">' +
+    wpNames.map(function (n, i) {
+      return '<button type="button" data-wp="' + (i + 1) + '" style="border:0;background:none;padding:0;display:grid;gap:6px;justify-items:center;color:#111">' +
+        '<span style="width:100%;aspect-ratio:.52;border-radius:13px;display:block;background:' + ART[[0,5,3,4][i]] + ';box-shadow:' +
+        (screenEl.getAttribute("data-wp") === String(i + 1) ? "0 0 0 3px #0a84ff" : "inset 0 0 0 1px rgba(0,0,0,.08)") + '"></span>' +
+        '<span style="font-size:12.5px;font-weight:600">' + n + "</span></button>";
+    }).join("") + "</div></div>" +
+    '<div class="card-ios"><b style="font-size:16px">Iftiinka shaashadda</b>' +
+    '<input type="range" id="bright" min="25" max="100" value="' + state.brightness + '" aria-label="Iftiinka shaashadda"></div>' +
+    '<div class="card-ios"><b style="font-size:16px">Ku xidh internet-ka</b>' +
+    [["Cloudflare Workers","Weli lama xidhin"],["Render","Weli lama xidhin"],["Supabase","Weli lama xidhin"],["Domain bilaash ah","Weli lama xidhin"]].map(function (r) {
+      return '<div class="row-ios"><span class="grow">' + r[0] + '</span><span style="color:#f59e0b;font-weight:600;font-size:14px">' + r[1] + "</span></div>";
+    }).join("") +
+    '<p style="color:#6b7280;font-size:13.5px;line-height:1.55;margin-top:10px">Chat-ka ii sheeg midka aad doorato, markaas ayaan taleefankaaga ku xidhayaa si uu dhab u noqdo.</p></div>' +
+    '<div class="card-ios"><div class="row-ios"><span class="grow">Qalabka</span><span style="color:#6b7280">iPhone 18</span></div>' +
+    '<div class="row-ios"><span class="grow">Kaydka</span><span style="color:#6b7280">128 GB</span></div>' +
+    '<div style="height:9px;border-radius:5px;background:#e9e9ee;overflow:hidden;margin:8px 2px 4px"><div style="width:34%;height:100%;background:#0a84ff"></div></div>' +
+    '<small style="color:#6b7280">43 GB ayaa la isticmaalay</small></div>';
+  $$(".switch", el).forEach(function (s) {
+    s.addEventListener("click", function () {
+      s.setAttribute("aria-checked", s.getAttribute("aria-checked") === "true" ? "false" : "true");
+    });
+  });
+  $$("[data-wp]", el).forEach(function (b) {
+    b.addEventListener("click", function () {
+      screenEl.setAttribute("data-wp", b.getAttribute("data-wp"));
+      RENDER.settings(el);
+    });
+  });
+  $("#bright", el).addEventListener("input", function () {
+    state.brightness = +this.value;
+    $("#dimmer").style.opacity = String((100 - state.brightness) / 100 * 0.75);
+  });
+};
+
+/* ----- App Store ----- */
+RENDER.store = function (el) {
+  function draw() {
+    el.innerHTML =
+      '<div class="app-title">App Store</div>' +
+      '<p class="app-sub">App-yo cusub ku dar taleefankaaga — “Ku dar” taabo, shaashadda guriga ayay ku soo biiri doonaan.</p>' +
+      Object.keys(APPS).filter(function (id) { return APPS[id].extra; }).map(function (id) {
+        var ic = iconHTML(id), has = state.installed.indexOf(id) >= 0;
+        return '<div class="card-ios" style="display:flex;gap:14px;align-items:center">' +
+          '<span style="width:58px;height:58px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff;background:' + ic.bg + '">' + ic.html + "</span>" +
+          '<span style="flex:1;min-width:0"><b style="font-size:17px;display:block">' + APPS[id].name + "</b>" +
+          '<small style="color:#6b7280;line-height:1.45;display:block;margin-top:2px">' + APPS[id].desc + "</small></span>" +
+          '<button class="btn-ios' + (has ? " gray" : "") + '" type="button" data-install="' + id + '" style="border-radius:999px;padding:8px 17px">' + (has ? "Ka saar" : "Ku dar") + "</button></div>";
+      }).join("");
+    $$("[data-install]", el).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-install"), i = state.installed.indexOf(id);
+        if (i >= 0) state.installed.splice(i, 1);
+        else { state.installed.push(id); state.newApp = id; }
+        draw();
+      });
+    });
+  }
+  draw();
+};
+
+/* ----- Toosh ----- */
+RENDER.torch = function (el) {
+  function draw() {
+    el.innerHTML =
+      '<div style="text-align:center;padding-top:90px">' +
+      '<button id="torchBtn" type="button" aria-label="Tooshka shid ama dami" style="width:150px;height:150px;border-radius:50%;border:0;display:inline-grid;place-items:center;' +
+      (state.torch ? "background:#fff7d6;color:#b45309;box-shadow:0 0 70px 18px rgba(255,240,180,.65)" : "background:#2c2c2e;color:#fff") + '">' +
+      '<svg width="62" height="62" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6v3l1.5 2.5V11h-9V7.5L9 5V2Zm-1.5 11h9v8a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 7.5 21v-8Z"/></svg></button>' +
+      '<div style="font-size:24px;font-weight:700;margin-top:28px">Tooshku waa ' + (state.torch ? "shidan yahay" : "deman yahay") + "</div>" +
+      '<p style="color:#9a9aa0;margin-top:8px;line-height:1.55">Taabo si aad u ' + (state.torch ? "damiso" : "shiddo") + ". Badhanka dhinaca bidix ee taleefankuna wuu shaqaynayaa.</p></div>";
+    $("#torchBtn", el).addEventListener("click", function () { setTorch(!state.torch); draw(); });
+  }
+  draw();
+};
+
+/* ----- Ciyaarta Mas ----- */
+RENDER.game = function (el) {
+  el.innerHTML =
+    '<div class="app-title">Ciyaarta Mas</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">' +
+    '<b style="font-size:17px">Dhibcaha: <span id="score">0</span></b>' +
+    '<button class="btn-ios" id="snakeBtn" type="button" style="border-radius:999px">Bilow ciyaarta</button></div>' +
+    '<canvas id="snakeCv" width="320" height="320" style="width:100%;border-radius:18px;background:#14231a;display:block"></canvas>' +
+    '<div style="display:grid;grid-template-columns:repeat(3,64px);gap:9px;justify-content:center;margin-top:18px">' +
+    '<span></span><button type="button" data-dir="0,-1" aria-label="Kor" style="height:56px;border:0;border-radius:16px;background:#2c2c2e;color:#fff;font-size:22px">↑</button><span></span>' +
+    '<button type="button" data-dir="-1,0" aria-label="Bidix" style="height:56px;border:0;border-radius:16px;background:#2c2c2e;color:#fff;font-size:22px">←</button>' +
+    '<button type="button" data-dir="0,1" aria-label="Hoos" style="height:56px;border:0;border-radius:16px;background:#2c2c2e;color:#fff;font-size:22px">↓</button>' +
+    '<button type="button" data-dir="1,0" aria-label="Midig" style="height:56px;border:0;border-radius:16px;background:#2c2c2e;color:#fff;font-size:22px">→</button></div>';
+  var cv = $("#snakeCv", el), ctx = cv.getContext("2d");
+  var N = 16, cell = 320 / N, snake, dir, nextDir, food, score, running = false;
+  function reset() {
+    snake = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
+    dir = { x: 1, y: 0 }; nextDir = dir; score = 0;
+    placeFood(); draw();
+    $("#score", el).textContent = "0";
+  }
+  function placeFood() {
+    do { food = { x: Math.floor(Math.random() * N), y: Math.floor(Math.random() * N) }; }
+    while (snake.some(function (s) { return s.x === food.x && s.y === food.y; }));
+  }
+  function draw() {
+    ctx.fillStyle = "#14231a"; ctx.fillRect(0, 0, 320, 320);
+    ctx.fillStyle = "#ff453a";
+    ctx.beginPath(); ctx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell / 2.6, 0, 7); ctx.fill();
+    snake.forEach(function (s, i) {
+      ctx.fillStyle = i === 0 ? "#30d158" : "#22a04a";
+      ctx.beginPath();
+      ctx.roundRect(s.x * cell + 1.5, s.y * cell + 1.5, cell - 3, cell - 3, 6);
+      ctx.fill();
+    });
+  }
+  function step() {
+    if (!running) return;
+    dir = nextDir;
+    var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+    if (head.x < 0 || head.y < 0 || head.x >= N || head.y >= N ||
+        snake.some(function (s) { return s.x === head.x && s.y === head.y; })) {
+      running = false;
+      $("#snakeBtn", el).textContent = "Mar kale ciyaar";
+      ctx.fillStyle = "rgba(0,0,0,.62)"; ctx.fillRect(0, 0, 320, 320);
+      ctx.fillStyle = "#fff"; ctx.font = "700 30px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Ciyaartu way dhammaatay!", 160, 150);
+      ctx.font = "600 19px sans-serif";
+      ctx.fillText("Dhibcahaaga: " + score, 160, 186);
+      return;
+    }
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) {
+      score += 10; $("#score", el).textContent = String(score); placeFood();
+    } else snake.pop();
+    draw();
+  }
+  reset();
+  every(step, 165);
+  $("#snakeBtn", el).addEventListener("click", function () {
+    reset(); running = true; this.textContent = "Ciyaartu way socotaa…";
+  });
+  $$("[data-dir]", el).forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = b.getAttribute("data-dir").split(",");
+      var d = { x: +p[0], y: +p[1] };
+      if (d.x !== -dir.x || d.y !== -dir.y) nextDir = d;
+      if (!running) { reset(); running = true; $("#snakeBtn", el).textContent = "Ciyaartu way socotaa…"; }
+    });
+  });
+};
+
+/* ----- Suuq ----- */
+RENDER.shop = function (el) {
+  var items = [
+    { n: "iPhone 18", p: 999, g: ART[3] }, { n: "Dhegaha (AirPods)", p: 129, g: ART[6] },
+    { n: "Saacad Smart", p: 249, g: ART[0] }, { n: "Dabool Taleefan", p: 19, g: ART[5] },
+    { n: "Charge Degdeg ah", p: 29, g: ART[4] }, { n: "Boorso Yar", p: 45, g: ART[2] }
+  ];
+  var cart = {};
+  function draw(msg) {
+    var count = 0, total = 0;
+    Object.keys(cart).forEach(function (i) { count += cart[i]; total += cart[i] * items[i].p; });
+    el.innerHTML =
+      '<div class="app-title">Suuq</div>' +
+      '<p class="app-sub">Alaab tusaale ah — marka aan Supabase ku xidho, alaabtaada dhabta ah ayaa halkan geli doonta.</p>' +
+      (msg ? '<div class="card-ios" style="background:#e7f8ec;color:#146c2e;font-weight:600">' + msg + "</div>" : "") +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:13px">' +
+      items.map(function (it, i) {
+        return '<div class="card-ios" style="margin:0;padding:12px"><div style="height:96px;border-radius:12px;background:' + it.g + '"></div>' +
+          '<b style="display:block;margin-top:11px;font-size:15.5px">' + it.n + "</b>" +
+          '<span style="color:#6b7280;font-size:14px">$' + it.p + "</span>" +
+          '<button class="btn-ios" type="button" data-add="' + i + '" style="width:100%;margin-top:10px;padding:9px">Ku dar gaadhiga' +
+          (cart[i] ? " (" + cart[i] + ")" : "") + "</button></div>";
+      }).join("") + "</div>" +
+      '<div class="card-ios" style="margin-top:15px;display:flex;align-items:center;gap:13px">' +
+      '<span style="flex:1"><b style="font-size:17px">Gaadhiga: ' + count + ' alaab</b><small style="display:block;color:#6b7280">Wadarta: $' + total + "</small></span>" +
+      '<button class="btn-ios" id="checkout" type="button" ' + (count ? "" : "disabled") + ">Iibso</button></div>";
+    $$("[data-add]", el).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = b.getAttribute("data-add"); cart[i] = (cart[i] || 0) + 1; draw();
+      });
+    });
+    var co = $("#checkout", el);
+    if (co) co.addEventListener("click", function () {
+      cart = {};
+      draw("Mahadsanid! Dalabkaaga (tusaale) waa la helay.");
+    });
+  }
+  draw();
+};
+
+/* ----- Turjumaan ----- */
+var DICT = {
+  "salaam":"hello","mahadsanid":"thank you","haa":"yes","maya":"no","fadlan":"please",
+  "taleefan":"phone","guri":"house","biyo":"water","cunto":"food","lacag":"money",
+  "saaxiib":"friend","jacayl":"love","maanta":"today","berri":"tomorrow","hadda":"now",
+  "subax":"morning","habeen":"night","magaalo":"city","shaqo":"work","buug":"book",
+  "hello":"salaam","phone":"taleefan","house":"guri","water":"biyo","food":"cunto",
+  "money":"lacag","friend":"saaxiib","love":"jacayl","today":"maanta","tomorrow":"berri",
+  "morning":"subax","night":"habeen","city":"magaalo","work":"shaqo","book":"buug","thanks":"mahadsanid"
+};
+RENDER.translate = function (el) {
+  el.innerHTML =
+    '<div class="app-title">Turjumaan</div>' +
+    '<p class="app-sub">Eray Soomaali ama Ingiriisi qor, turjumaaddiisa ayaad helaysaa.</p>' +
+    '<form id="trForm" style="display:flex;gap:9px"><input class="field" id="trInput" placeholder="Tusaale: mahadsanid" autocomplete="off" style="flex:1">' +
+    '<button class="btn-ios" type="submit">Turjun</button></form>' +
+    '<div class="card-ios" id="trOut" style="margin-top:15px;min-height:84px;display:grid;place-items:center;text-align:center">' +
+    '<span style="color:#8a8a8e">Turjumaaddu halkan ayay ka soo muuqan doontaa</span></div>' +
+    '<h3 style="font-size:18px;margin:22px 0 11px">Erayo caan ah</h3>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:9px">' +
+    ["salaam","mahadsanid","taleefan","saaxiib","jacayl","maanta","subax","magaalo"].map(function (w) {
+      return '<button type="button" data-word="' + w + '" class="btn-ios gray" style="border-radius:999px;padding:9px 17px">' + w + "</button>";
+    }).join("") + "</div>";
+  function translate(w) {
+    var key = w.trim().toLowerCase(), out = $("#trOut", el);
+    if (!key) return;
+    if (DICT[key]) {
+      out.innerHTML = '<span><b style="font-size:27px;display:block">' + DICT[key] + '</b>' +
+        '<small style="color:#8a8a8e">' + key.replace(/</g, "&lt;") + " → " + DICT[key] + "</small></span>";
+    } else {
+      out.innerHTML = '<span style="color:#8a8a8e;line-height:1.55">Erayga “' + key.replace(/</g, "&lt;") +
+        '” weli kuma jiro qaamuuska. Isku day: salaam, taleefan, saaxiib…</span>';
+    }
+  }
+  $("#trForm", el).addEventListener("submit", function (e) {
+    e.preventDefault(); translate($("#trInput", el).value);
+  });
+  $$("[data-word]", el).forEach(function (b) {
+    b.addEventListener("click", function () {
+      $("#trInput", el).value = b.getAttribute("data-word");
+      translate(b.getAttribute("data-word"));
+    });
+  });
+};
+
+/* ----- Cimilada ----- */
+RENDER.weather = function (el) {
+  var hours = [["Hadda",31],["12:00",32],["13:00",33],["14:00",33],["15:00",32],["16:00",31],["17:00",30],["18:00",29]];
+  var days = [["Maanta",27,33],["Berri",27,32],["Sabti",26,31],["Axad",27,33],["Isniin",28,34]];
+  el.innerHTML =
+    '<div style="text-align:center;padding-top:16px">' +
+    '<div style="font-size:30px;font-weight:600">Muqdisho</div>' +
+    '<div style="font-size:96px;font-weight:200;line-height:1.05">31°</div>' +
+    '<div style="font-size:17px">Qorrax leh</div>' +
+    '<div style="opacity:.85;margin-top:3px">Ugu sarreeya 33° · Ugu hooseeya 27°</div>' +
+    '<div style="display:inline-block;margin-top:13px;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600">Tusaale — weli lama xidhin</div></div>' +
+    '<div style="background:rgba(255,255,255,.18);border-radius:18px;padding:16px;margin-top:26px">' +
+    '<b style="font-size:14px;letter-spacing:.03em">SAACAD SAACAD</b>' +
+    '<div style="display:flex;justify-content:space-between;margin-top:14px;text-align:center">' +
+    hours.map(function (h) {
+      return '<span style="display:grid;gap:7px;justify-items:center"><small style="opacity:.85">' + h[0] + "</small>" +
+        '<svg width="21" height="21" viewBox="0 0 24 24" fill="#ffd60a" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2" stroke="#ffd60a" stroke-width="2" stroke-linecap="round"/></svg>' +
+        "<b>" + h[1] + "°</b></span>";
+    }).join("") + "</div></div>" +
+    '<div style="background:rgba(255,255,255,.18);border-radius:18px;padding:8px 16px;margin-top:14px">' +
+    days.map(function (d) {
+      return '<div style="display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.22);font-size:16px">' +
+        '<span style="flex:1;font-weight:600">' + d[0] + '</span><span style="opacity:.8">' + d[1] + "°</span>" +
+        '<span style="width:84px;height:5px;border-radius:3px;background:linear-gradient(90deg,#64d2ff,#ffd60a,#ff9f0a)"></span>' +
+        "<b>" + d[2] + "°</b></div>";
+    }).join("") + "</div>" +
+    '<p style="text-align:center;opacity:.8;font-size:13.5px;margin-top:16px;line-height:1.55">Marka aan ku xidho Workers, cimilada dhabta ah ayaa halkan ka soo muuqan doonta.</p>';
+  appWin.style.background = "linear-gradient(180deg,#2e6fd8,#7db8f0)";
+};
+
+/* ---------- Bilowga & nuqulka ---------- */
+/* App-yadu waxay soo muuqdaan markaad taleefanka furto (unlock) */
+document.getElementById("copyBtn").addEventListener("click", function () {
+  var text = [
+    "iPhone 18-kayga, waxaan rabaa in lagu xidho:",
+    "1. Cloudflare Workers: ",
+    "2. Render: ",
+    "3. Supabase: ",
+    "4. Domain bilaash ah (magaca aan rabo): ",
+    "App-yo cusub oo aan rabo in lagu daro: "
+  ].join("\n");
+  var note = document.getElementById("copyNote");
+  function done() { note.textContent = "Waa la nuqulay! Chat-ka ku dheji oo dooro."; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+  } else fallback();
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch (e) { note.textContent = "Nuqulku ma shaqayn — chat-ka ku qor doorashadaada."; }
+    document.body.removeChild(ta);
+  }
+});
+</script>
+</body>
+</html>
